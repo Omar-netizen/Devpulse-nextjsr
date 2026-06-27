@@ -1,16 +1,21 @@
-import "./globals.css";
-import { ThemeProvider } from "@/components/ThemeProvider";
+import { AuthProvider } from '@/context/AuthContext';
+import { ThemeProvider } from '@/context/ThemeContext';
+import './globals.css';
 
 export const metadata = {
-  title: "DevPulse Dashboard",
-  description: "Real-time analytics across users, content, and regions",
+  title: 'DevPulse',
+  description: 'Developer Analytics Dashboard',
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className="min-h-screen antialiased">
-        <ThemeProvider>{children}</ThemeProvider>
+    <html lang="en">
+      <body>
+        <ThemeProvider>
+          <AuthProvider>
+            {children}
+          </AuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
