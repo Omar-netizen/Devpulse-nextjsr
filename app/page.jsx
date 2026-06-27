@@ -1,7 +1,14 @@
-export default function Home() {
+import { loadDashboardData } from "@/lib/loadDashboardData";
+import DashboardClient from "@/components/DashboardClient";
+
+export default async function Home() {
+  const { dashboardData, errors, loadTime } = await loadDashboardData();
+
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[var(--bg)] text-[var(--text-primary)]">
-      <p className="text-lg text-[var(--text-secondary)]">DevPulse Dashboard — loading next…</p>
-    </main>
+    <DashboardClient
+      dashboardData={dashboardData}
+      errors={errors}
+      loadTime={loadTime}
+    />
   );
 }
