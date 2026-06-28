@@ -8,9 +8,12 @@ import connectDB from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
 import savedPostRoutes from './routes/savedPostRoutes.js';
 import contactRoutes from './routes/contactRoutes.js';
+import initPg from './config/initPg.js';
 
 
 connectDB();
+
+initPg();
 
 const app = express();
 

@@ -52,8 +52,11 @@ export function useSavedPosts() {
         return;
       }
 
-      if (!res.ok) throw new Error('Failed to save post');
-
+      if (!res.ok) {
+  const errData = await res.json();
+  console.log('Save error:', errData);
+  throw new Error(errData.message || 'Failed to save post');
+}
       const saved = await res.json();
       setSavedPosts((prev) => [saved, ...prev]);
     } catch (err) {
