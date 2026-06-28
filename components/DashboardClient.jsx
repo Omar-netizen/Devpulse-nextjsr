@@ -1,16 +1,31 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import ErrorBanner from "./shared/ErrorBanner";
-import { useTheme } from "./ThemeProvider";
-import OverviewPanel from "./panels/OverviewPanel";
-import UsersPanel from "./panels/UsersPanel";
-import PostsPanel from "./panels/PostsPanel";
-import ProductivityPanel from "./panels/ProductivityPanel";
-import TriviaPanel from "./panels/TriviaPanel";
-import CountriesPanel from "./panels/CountriesPanel";
-import ContactPanel from "./panels/ContactPanel";
+import { useEffect, useState, useRef } from "react";
+
+import { fetchUsers } from "@/lib/fetchUsers";
+import { fetchPosts } from "@/lib/fetchPosts";
+import { fetchTodos } from "@/lib/fetchTodos";
+import { fetchTrivia } from "@/lib/fetchTrivia";
+import { fetchCountries } from "@/lib/fetchCountries";
+
+import { getUserStats } from "@/modules/userStats";
+import { getPostStats } from "@/modules/postStats";
+import { getProductivityStats } from "@/modules/productivityStats";
+import { triviaScorer } from "@/modules/triviaStats";
+import { getCountryStats } from "@/modules/countryStats";
+import { useAuth } from "@/context/AuthContext";
+import { useTheme } from "@/context/ThemeContext";
+
+import LoadingSpinner from "@/components/shared/LoadingSpinner";
+import ErrorBanner from "@/components/shared/ErrorBanner";
+
+import OverviewPanel from "@/components/panels/OverviewPanel";
+import UsersPanel from "@/components/panels/UsersPanel";
+import PostsPanel from "@/components/panels/PostsPanel";
+import ProductivityPanel from "@/components/panels/ProductivityPanel";
+import TriviaPanel from "@/components/panels/TriviaPanel";
+import CountriesPanel from "@/components/panels/CountriesPanel";
+import ContactPanel from "@/components/panels/ContactPanel";
 
 const TABS = [
   { id: "overview", label: "Overview" },
@@ -30,18 +45,83 @@ const contentContainer = {
   boxSizing: "border-box",
 };
 
-export default function DashboardClient({ dashboardData, errors, loadTime }) {
+export default function DevPulseDashboard() {
+  const [loading, setLoading] = useState(true);
+  const [errors, setErrors] = useState([]);
+  const [dashboardData, setDashboardData] = useState(null);
+  const [loadTime, setLoadTime] = useState(0);
+
   const [activeTab, setActiveTab] = useState("overview");
   const [refreshHovered, setRefreshHovered] = useState(false);
-  const [refreshing, setRefreshing] = useState(false);
-  const router = useRouter();
+  const [logoutHovered, setLogoutHovered] = useState(false);
+
+  const { logout, user } = useAuth();
+
   const { theme, toggleTheme } = useTheme();
   const dark = theme === "dark";
 
-  async function handleRefresh() {
-    setRefreshing(true);
-    router.refresh();
-    setTimeout(() => setRefreshing(false), 500);
+  const hasFetched = useRef(false);
+
+  useEffect(() => {
+    if (hasFetched.current) return;
+    hasFetched.current = true;
+    loadDashboard();
+  }, []);
+
+  async function loadDashboard() {
+    const startTime = performance.now();
+
+    try {
+      setLoading(true);
+
+      const results = await Promise.allSettled([
+        fetchUsers(),
+        fetchPosts(),
+        fetchTodos(),
+        fetchTrivia(),
+        fetchCountries(),
+      ]);
+
+      const users =
+        results[0].status === "fulfilled" ? results[0].value : [];
+      const posts =
+        results[1].status === "fulfilled" ? results[1].value : [];
+      const todos =
+        results[2].status === "fulfilled" ? results[2].value : [];
+      const trivia =
+        results[3].status === "fulfilled"
+          ? results[3].value
+          : { results: [] };
+      const countries =
+        results[4].status === "fulfilled" ? results[4].value : [];
+
+      const newErrors = [];
+      results.forEach((result) => {
+        if (result.status === "rejected") {
+          newErrors.push(result.reason?.message);
+        }
+      });
+
+      setErrors(newErrors);
+
+      setDashboardData({
+        userStats: getUserStats(users),
+        postStats: getPostStats(posts),
+        productivityStats: getProductivityStats(todos),
+        triviaStats: triviaScorer(trivia),
+        countryStats: getCountryStats(countries),
+      });
+    } catch (error) {
+      setErrors([error.message]);
+    } finally {
+      const endTime = performance.now();
+      setLoadTime(((endTime - startTime) / 1000).toFixed(2));
+      setLoading(false);
+    }
+  }
+
+  if (loading) {
+    return <LoadingSpinner />;
   }
 
   return (
@@ -58,7 +138,9 @@ export default function DashboardClient({ dashboardData, errors, loadTime }) {
       }}
     >
       <div style={contentContainer}>
-        {errors.length > 0 && <ErrorBanner message={errors.join(", ")} />}
+        {errors.length > 0 && (
+          <ErrorBanner message={errors.join(", ")} />
+        )}
 
         <header
           style={{
@@ -83,12 +165,25 @@ export default function DashboardClient({ dashboardData, errors, loadTime }) {
             >
               DevPulse Dashboard
             </h1>
-            <p style={{ margin: "4px 0 0", fontSize: "14px", color: "#64748b" }}>
+            <p
+              style={{
+                margin: "4px 0 0",
+                fontSize: "14px",
+                color: "#64748b",
+              }}
+            >
               Real-time analytics across users, content, and regions
             </p>
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            {user && (
+              <span style={{ fontSize: "17px", color: "#64748b" }}>
+                👋 {user.name}
+              </span>
+            )}
+
+                        {/* NEW — theme toggle button */}
             <button
               onClick={toggleTheme}
               style={{
@@ -98,7 +193,7 @@ export default function DashboardClient({ dashboardData, errors, loadTime }) {
                 padding: "7.4px 18px",
                 fontSize: "14px",
                 justifyContent: "center",
-                width: "110px",
+  width: "110px",
                 fontWeight: 600,
                 color: "var(--text-primary)",
                 background: "var(--surface)",
@@ -108,12 +203,12 @@ export default function DashboardClient({ dashboardData, errors, loadTime }) {
                 transition: "all 0.2s ease",
               }}
             >
+             
               {dark ? "☀️ Light" : "🌙 Dark"}
             </button>
 
             <button
-              onClick={handleRefresh}
-              disabled={refreshing}
+              onClick={loadDashboard}
               onMouseEnter={() => setRefreshHovered(true)}
               onMouseLeave={() => setRefreshHovered(false)}
               style={{
@@ -123,13 +218,13 @@ export default function DashboardClient({ dashboardData, errors, loadTime }) {
                 padding: "10px 18px",
                 fontSize: "14px",
                 justifyContent: "center",
-                width: "110px",
+  width: "110px",
                 fontWeight: 600,
                 color: refreshHovered ? "#1d4ed8" : "#3b82f6",
                 background: "var(--surface)",
                 border: `1px solid ${refreshHovered ? "#93c5fd" : "var(--border)"}`,
                 borderRadius: "10px",
-                cursor: refreshing ? "wait" : "pointer",
+                cursor: "pointer",
                 boxShadow: refreshHovered
                   ? "0 4px 12px rgba(59, 130, 246, 0.15)"
                   : "0 1px 3px rgba(0, 0, 0, 0.06)",
@@ -137,8 +232,38 @@ export default function DashboardClient({ dashboardData, errors, loadTime }) {
                 transform: refreshHovered ? "translateY(-1px)" : "none",
               }}
             >
-              <span style={{ display: "inline-block", fontSize: "16px", lineHeight: 1 }}>↻</span>
-              {refreshing ? "..." : "Refresh"}
+              <span style={{ display: "inline-block", fontSize: "16px", lineHeight: 1 }}>
+                ↻
+              </span>
+              Refresh
+            </button>
+
+            <button
+              onClick={logout}
+              onMouseEnter={() => setLogoutHovered(true)}
+              onMouseLeave={() => setLogoutHovered(false)}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "10px 18px",
+                fontSize: "14px",
+                justifyContent: "center",
+  width: "110px",
+                fontWeight: 600,
+                color: "#ffffff",
+                background: logoutHovered ? "#dc2626" : "#ef4444",
+                border: "none",
+                borderRadius: "10px",
+                cursor: "pointer",
+                boxShadow: logoutHovered
+                  ? "0 4px 12px rgba(239, 68, 68, 0.3)"
+                  : "0 1px 3px rgba(0, 0, 0, 0.06)",
+                transition: "all 0.2s ease",
+                transform: logoutHovered ? "translateY(-1px)" : "none",
+              }}
+            >
+              Logout
             </button>
           </div>
         </header>
@@ -188,22 +313,32 @@ export default function DashboardClient({ dashboardData, errors, loadTime }) {
         <main style={{ width: "100%" }}>
           {activeTab === "overview" && (
             <OverviewPanel
-              userStats={dashboardData.userStats}
-              postStats={dashboardData.postStats}
-              triviaStats={dashboardData.triviaStats}
-              countryStats={dashboardData.countryStats}
+              userStats={dashboardData?.userStats}
+              postStats={dashboardData?.postStats}
+              triviaStats={dashboardData?.triviaStats}
+              countryStats={dashboardData?.countryStats}
             />
           )}
-          {activeTab === "users" && <UsersPanel userStats={dashboardData.userStats} />}
-          {activeTab === "posts" && <PostsPanel posts={dashboardData.posts} />}
+          {activeTab === "users" && (
+            <UsersPanel userStats={dashboardData?.userStats} />
+          )}
+          {activeTab === "posts" && (
+            <PostsPanel/>
+          )}
           {activeTab === "productivity" && (
-            <ProductivityPanel productivityStats={dashboardData.productivityStats} />
+            <ProductivityPanel
+              productivityStats={dashboardData?.productivityStats}
+            />
           )}
-          {activeTab === "trivia" && <TriviaPanel triviaStats={dashboardData.triviaStats} />}
+          {activeTab === "trivia" && (
+            <TriviaPanel triviaStats={dashboardData?.triviaStats} />
+          )}
           {activeTab === "countries" && (
-            <CountriesPanel countryStats={dashboardData.countryStats} />
+            <CountriesPanel countryStats={dashboardData?.countryStats} />
           )}
-          {activeTab === "contact" && <ContactPanel />}
+          {activeTab === "contact" && (
+            <ContactPanel />
+          )}
         </main>
 
         <footer
