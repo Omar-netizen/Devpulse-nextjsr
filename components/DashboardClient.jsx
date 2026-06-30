@@ -190,7 +190,7 @@ export default function DevPulseDashboard() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "8px",
-                padding: "7.4px 18px",
+                padding: "9.5px 18px",
                 fontSize: "14px",
                 justifyContent: "center",
   width: "110px",

@@ -83,7 +83,14 @@ export default function CountriesPanel({ countryStats }) {
 
         <div style={{ width: "100%", height: 350, minWidth: 0 }}>
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={chartData}>
+            <BarChart  data={chartData}
+  margin={{
+    top: 10,
+    right: 20,
+    left: 50,
+    bottom: 10,
+  }}
+>
               <XAxis
                 dataKey="country"
                 tick={{ fill: "var(--text-secondary)" }}
