@@ -5,7 +5,7 @@ import cookieParser from 'cookie-parser';
 import initPg from './config/initPg.js';
 import authRoutes from './routes/authRoutes.js';
 import savedPostRoutes from './routes/savedPostRoutes.js';
-import contactRoutes from './routes/contactRoutes.js';
+
 
 initPg();
 
@@ -19,7 +19,7 @@ app.use(express.json());
 app.use(cookieParser());
 app.use('/api/auth', authRoutes);
 app.use('/api/saved-posts', savedPostRoutes);
-app.use('/api/contact', contactRoutes);
+
 
 if (process.env.NODE_ENV !== 'production') {
   const PORT = process.env.PORT || 5000;

@@ -41,3 +41,9 @@ yarn-error.log*
 next-env.d.ts
 
 backend/node_modules
+
+# Ignore all Markdown files
+*.md
+
+# Except for README.md
+!README.md
