@@ -1,57 +1,23 @@
 export default function ErrorBanner({ message }) {
   return (
     <div
-      style={{
-        display: "flex",
-        alignItems: "flex-start",
-        gap: "12px",
-        background: "#fef2f2",
-        border: "1px solid #fecaca",
-        borderRadius: "10px",
-        padding: "14px 16px",
-        marginBottom: "20px",
-        textAlign: "left",
-      }}
+      className="flex items-start gap-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 rounded-lg py-3.5 px-4 mb-5 text-left"
       role="alert"
     >
       <span
-        style={{
-          flexShrink: 0,
-          width: "22px",
-          height: "22px",
-          borderRadius: "50%",
-          background: "#fee2e2",
-          color: "#dc2626",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontSize: "14px",
-          fontWeight: 700,
-        }}
+        className="shrink-0 w-5.5 h-5.5 rounded-full bg-red-100 dark:bg-red-900/50 text-red-600 dark:text-red-400 flex items-center justify-center text-sm font-bold"
       >
         !
       </span>
 
       <div>
         <p
-          style={{
-            margin: 0,
-            fontSize: "13px",
-            fontWeight: 600,
-            color: "#991b1b",
-            textTransform: "uppercase",
-            letterSpacing: "0.04em",
-          }}
+          className="m-0 text-[13px] font-semibold text-red-800 dark:text-red-400 uppercase tracking-wider"
         >
           Partial load error
         </p>
         <p
-          style={{
-            margin: "4px 0 0",
-            fontSize: "14px",
-            color: "#b91c1c",
-            lineHeight: 1.5,
-          }}
+          className="mt-1 mb-0 text-sm text-red-700 dark:text-red-300 leading-relaxed"
         >
           {message}
         </p>

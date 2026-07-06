@@ -58,56 +58,21 @@ export default function ContactPanel() {
     }
   };
 
-  const inputStyle = {
-    width: "100%",
-    padding: "0.75rem",
-    marginBottom: "0.25rem",
-    borderRadius: "8px",
-    border: "1px solid var(--border)",
-    background: "var(--bg)",
-    color: "var(--text-primary)",
-    fontSize: "14px",
-    boxSizing: "border-box",
-  };
-
-  const cardStyle = {
-    maxWidth: "560px",
-    margin: "0 auto",
-    background: "var(--surface)",
-    padding: "2rem",
-    borderRadius: "12px",
-    border: "1px solid var(--border)",
-  };
-
   if (success) {
     return (
-      <div>
+      <div className="w-full">
         <SectionTitle title="Contact Us" />
 
-        <div style={{ ...cardStyle, textAlign: "center" }}>
-          <h2 style={{ color: "#4ade80", marginBottom: "1rem" }}>✅ Thank You!</h2>
+        <div className="max-w-[560px] mx-auto bg-white dark:bg-slate-800 p-8 rounded-xl border border-slate-200 dark:border-slate-700 text-center shadow-sm">
+          <h2 className="text-green-400 mb-4 text-2xl font-bold">✅ Thank You!</h2>
 
-          <p
-            style={{
-              color: "var(--text-secondary)",
-              marginBottom: "1.5rem",
-              lineHeight: "1.6",
-            }}
-          >
+          <p className="text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">
             Your message has been sent successfully. We appreciate your feedback.
           </p>
 
           <button
             onClick={() => setSuccess("")}
-            style={{
-              padding: "0.75rem 1.25rem",
-              background: "#3b82f6",
-              color: "#ffffff",
-              border: "none",
-              borderRadius: "8px",
-              cursor: "pointer",
-              fontWeight: 600,
-            }}
+            className="px-5 py-3 bg-sky-500 hover:bg-sky-600 text-white border-none rounded-lg cursor-pointer font-semibold transition-colors"
           >
             Send Another Message
           </button>
@@ -117,13 +82,13 @@ export default function ContactPanel() {
   }
 
   return (
-    <div>
+    <div className="w-full">
       <SectionTitle title="Contact Us" />
 
-      <div style={cardStyle}>
-        <form onSubmit={handleSubmit(submitForm)}>
+      <div className="max-w-[560px] mx-auto bg-white dark:bg-slate-800 p-8 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <form onSubmit={handleSubmit(submitForm)} className="flex flex-col gap-1">
           <input
-            style={inputStyle}
+            className="w-full p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-sm outline-none focus:border-sky-500 dark:focus:border-sky-500 transition-colors"
             name="name"
             placeholder="Your Name"
             value={values.name}
@@ -133,13 +98,14 @@ export default function ContactPanel() {
           />
 
           {touched.name && errors.name && (
-            <p role="alert" style={{ color: "#f87171", marginBottom: "1rem", fontSize: "13px" }}>
+            <p role="alert" className="text-red-400 m-0 mb-3 text-[13px]">
               {errors.name}
             </p>
           )}
+          {!touched.name || !errors.name ? <div className="mb-3" /> : null}
 
           <input
-            style={inputStyle}
+            className="w-full p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-sm outline-none focus:border-sky-500 dark:focus:border-sky-500 transition-colors"
             name="email"
             type="email"
             placeholder="Your Email"
@@ -150,13 +116,14 @@ export default function ContactPanel() {
           />
 
           {touched.email && errors.email && (
-            <p role="alert" style={{ color: "#f87171", marginBottom: "1rem", fontSize: "13px" }}>
+            <p role="alert" className="text-red-400 m-0 mb-3 text-[13px]">
               {errors.email}
             </p>
           )}
+          {!touched.email || !errors.email ? <div className="mb-3" /> : null}
 
           <textarea
-            style={{ ...inputStyle, minHeight: "120px" }}
+            className="w-full p-3 min-h-[120px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-sm outline-none focus:border-sky-500 dark:focus:border-sky-500 transition-colors resize-y"
             name="message"
             placeholder="Your message"
             value={values.message}
@@ -166,24 +133,18 @@ export default function ContactPanel() {
           />
 
           {touched.message && errors.message && (
-            <p role="alert" style={{ color: "#f87171", marginBottom: "1rem", fontSize: "13px" }}>
+            <p role="alert" className="text-red-400 m-0 mb-3 text-[13px]">
               {errors.message}
             </p>
           )}
+          {!touched.message || !errors.message ? <div className="mb-3" /> : null}
 
           <button
             type="submit"
             disabled={loading}
-            style={{
-              width: "100%",
-              padding: "0.75rem",
-              background: "#3b82f6",
-              color: "#fff",
-              border: "none",
-              borderRadius: "8px",
-              cursor: loading ? "not-allowed" : "pointer",
-              fontWeight: 600,
-            }}
+            className={`w-full p-3 bg-sky-500 text-white border-none rounded-lg font-semibold transition-colors mt-2 ${
+              loading ? "opacity-70 cursor-not-allowed" : "hover:bg-sky-600 cursor-pointer"
+            }`}
           >
             {loading ? "Sending..." : "Send Message"}
           </button>
@@ -192,3 +153,4 @@ export default function ContactPanel() {
     </div>
   );
 }
+

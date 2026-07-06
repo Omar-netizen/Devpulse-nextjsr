@@ -14,7 +14,7 @@ import { getProductivityStats } from "@/modules/productivityStats";
 import { triviaScorer } from "@/modules/triviaStats";
 import { getCountryStats } from "@/modules/countryStats";
 import { useAuth } from "@/context/AuthContext";
-import { useTheme } from "@/context/ThemeContext";
+import ThemeToggle from "@/components/shared/ThemeToggle";
 
 import LoadingSpinner from "@/components/shared/LoadingSpinner";
 import ErrorBanner from "@/components/shared/ErrorBanner";
@@ -37,14 +37,6 @@ const TABS = [
   { id: "contact", label: "Contact" },
 ];
 
-const contentContainer = {
-  width: "100%",
-  maxWidth: "1600px",
-  margin: "0 auto",
-  padding: "0 24px",
-  boxSizing: "border-box",
-};
-
 export default function DevPulseDashboard() {
   const [loading, setLoading] = useState(true);
   const [errors, setErrors] = useState([]);
@@ -52,13 +44,8 @@ export default function DevPulseDashboard() {
   const [loadTime, setLoadTime] = useState(0);
 
   const [activeTab, setActiveTab] = useState("overview");
-  const [refreshHovered, setRefreshHovered] = useState(false);
-  const [logoutHovered, setLogoutHovered] = useState(false);
 
   const { logout, user } = useAuth();
-
-  const { theme, toggleTheme } = useTheme();
-  const dark = theme === "dark";
 
   const hasFetched = useRef(false);
 
@@ -125,143 +112,42 @@ export default function DevPulseDashboard() {
   }
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        width: "100%",
-        background: "var(--bg)",
-        color: "var(--text-primary)",
-        fontFamily: "system-ui, 'Segoe UI', Roboto, sans-serif",
-        padding: "20px 0 28px",
-        boxSizing: "border-box",
-        textAlign: "left",
-      }}
-    >
-      <div style={contentContainer}>
+    <div className="min-h-screen w-full bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-sans py-5 text-left">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {errors.length > 0 && (
           <ErrorBanner message={errors.join(", ")} />
         )}
 
-        <header
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            flexWrap: "wrap",
-            gap: "12px",
-            marginBottom: "20px",
-          }}
-        >
+        <header className="flex flex-col md:flex-row justify-between items-start md:items-center flex-wrap gap-4 mb-5">
           <div>
-            <h1
-              style={{
-                margin: 0,
-                fontSize: "28px",
-                fontWeight: 700,
-                color: "var(--text-primary)",
-                letterSpacing: "-0.03em",
-                lineHeight: 1.2,
-              }}
-            >
+            <h1 className="m-0 text-3xl font-bold text-slate-900 dark:text-white tracking-tight leading-tight">
               DevPulse Dashboard
             </h1>
-            <p
-              style={{
-                margin: "4px 0 0",
-                fontSize: "14px",
-                color: "#64748b",
-              }}
-            >
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               Real-time analytics across users, content, and regions
             </p>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
             {user && (
-              <span style={{ fontSize: "17px", color: "#64748b" }}>
+              <span className="text-base sm:text-lg text-slate-500 dark:text-slate-400 mr-2">
                 👋 {user.name}
               </span>
             )}
 
-                        {/* NEW — theme toggle button */}
-            <button
-              onClick={toggleTheme}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "8px",
-                padding: "9.5px 18px",
-                fontSize: "14px",
-                justifyContent: "center",
-  width: "110px",
-                fontWeight: 600,
-                color: "var(--text-primary)",
-                background: "var(--surface)",
-                border: "1px solid var(--border)",
-                borderRadius: "10px",
-                cursor: "pointer",
-                transition: "all 0.2s ease",
-              }}
-            >
-             
-              {dark ? "☀️ Light" : "🌙 Dark"}
-            </button>
+            <ThemeToggle />
 
             <button
               onClick={loadDashboard}
-              onMouseEnter={() => setRefreshHovered(true)}
-              onMouseLeave={() => setRefreshHovered(false)}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "8px",
-                padding: "10px 18px",
-                fontSize: "14px",
-                justifyContent: "center",
-  width: "110px",
-                fontWeight: 600,
-                color: refreshHovered ? "#1d4ed8" : "#3b82f6",
-                background: "var(--surface)",
-                border: `1px solid ${refreshHovered ? "#93c5fd" : "var(--border)"}`,
-                borderRadius: "10px",
-                cursor: "pointer",
-                boxShadow: refreshHovered
-                  ? "0 4px 12px rgba(59, 130, 246, 0.15)"
-                  : "0 1px 3px rgba(0, 0, 0, 0.06)",
-                transition: "all 0.2s ease",
-                transform: refreshHovered ? "translateY(-1px)" : "none",
-              }}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm w-[110px] font-semibold text-sky-500 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sky-300 dark:hover:border-sky-700 rounded-lg cursor-pointer shadow-sm hover:shadow-md hover:-translate-y-[1px] transition-all"
             >
-              <span style={{ display: "inline-block", fontSize: "16px", lineHeight: 1 }}>
-                ↻
-              </span>
+              <span className="inline-block text-base leading-none">↻</span>
               Refresh
             </button>
 
             <button
               onClick={logout}
-              onMouseEnter={() => setLogoutHovered(true)}
-              onMouseLeave={() => setLogoutHovered(false)}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "8px",
-                padding: "10px 18px",
-                fontSize: "14px",
-                justifyContent: "center",
-  width: "110px",
-                fontWeight: 600,
-                color: "#ffffff",
-                background: logoutHovered ? "#dc2626" : "#ef4444",
-                border: "none",
-                borderRadius: "10px",
-                cursor: "pointer",
-                boxShadow: logoutHovered
-                  ? "0 4px 12px rgba(239, 68, 68, 0.3)"
-                  : "0 1px 3px rgba(0, 0, 0, 0.06)",
-                transition: "all 0.2s ease",
-                transform: logoutHovered ? "translateY(-1px)" : "none",
-              }}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm w-[110px] font-semibold text-white bg-red-500 hover:bg-red-600 border-none rounded-lg cursor-pointer shadow-sm hover:shadow-md hover:shadow-red-500/30 hover:-translate-y-[1px] transition-all"
             >
               Logout
             </button>
@@ -269,40 +155,20 @@ export default function DevPulseDashboard() {
         </header>
 
         <nav
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "6px",
-            width: "100%",
-            padding: "6px",
-            background: "var(--nav-bg)",
-            borderRadius: "12px",
-            marginBottom: "20px",
-            boxSizing: "border-box",
-          }}
+          className="flex flex-wrap gap-2 w-full p-2 bg-slate-200 dark:bg-slate-800 rounded-xl mb-5 overflow-x-auto whitespace-nowrap scrollbar-hide"
           aria-label="Dashboard sections"
         >
           {TABS.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
-              <button
+               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                style={{
-                  padding: "10px 18px",
-                  fontSize: "14px",
-                  fontWeight: isActive ? 600 : 500,
-                  color: isActive ? "var(--text-primary)" : "var(--text-secondary)",
-                  background: isActive ? "var(--bg)" : "transparent",
-                  border: "none",
-                  borderRadius: "8px",
-                  cursor: "pointer",
-                  boxShadow: isActive
-                    ? "0 1px 3px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04)"
-                    : "none",
-                  transition: "all 0.2s ease",
-                  whiteSpace: "nowrap",
-                }}
+                className={`px-4 py-2.5 text-sm rounded-lg cursor-pointer transition-all ${
+                  isActive
+                    ? 'font-semibold text-slate-900 dark:text-white bg-slate-50 dark:bg-slate-900 shadow-sm'
+                    : 'font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-300/50 dark:hover:bg-slate-700/50 bg-transparent'
+                }`}
               >
                 {tab.label}
               </button>
@@ -310,7 +176,7 @@ export default function DevPulseDashboard() {
           })}
         </nav>
 
-        <main style={{ width: "100%" }}>
+        <main className="w-full">
           {activeTab === "overview" && (
             <OverviewPanel
               userStats={dashboardData?.userStats}
@@ -341,26 +207,10 @@ export default function DevPulseDashboard() {
           )}
         </main>
 
-        <footer
-          style={{
-            marginTop: "32px",
-            padding: "14px 20px",
-            textAlign: "center",
-            background: "var(--surface)",
-            borderRadius: "10px",
-            border: "1px solid var(--border)",
-            boxShadow: "0 1px 3px rgba(0, 0, 0, 0.04)",
-          }}
-        >
-          <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)" }}>
+        <footer className="mt-8 px-5 py-3.5 text-center bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm">
+          <p className="m-0 text-sm text-slate-500 dark:text-slate-400">
             Dashboard loaded in{" "}
-            <span
-              style={{
-                fontWeight: 600,
-                color: "#3b82f6",
-                fontVariantNumeric: "tabular-nums",
-              }}
-            >
+            <span className="font-semibold text-sky-500 tabular-nums">
               {loadTime}s
             </span>
           </p>

@@ -2,13 +2,6 @@ import StatCard from "../shared/StatCard";
 import SectionTitle from "../shared/SectionTitle";
 import { Users, FileText, Globe, HelpCircle } from "lucide-react";
 
-const statGrid = {
-  display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
-  gap: "16px",
-  width: "100%",
-};
-
 export default function OverviewPanel({
   userStats,
   postStats,
@@ -18,10 +11,10 @@ export default function OverviewPanel({
   const totalQuestions = triviaStats?.questions?.length ?? 0;
 
   return (
-    <div style={{ width: "100%" }}>
+    <div className="w-full">
       <SectionTitle title="Overview" />
 
-      <div style={statGrid}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
         <StatCard
           title="Total Users"
           value={userStats?.totalUsers ?? 0}

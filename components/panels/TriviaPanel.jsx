@@ -1,27 +1,6 @@
-
-
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
 
 import SectionTitle from "../shared/SectionTitle";
-
-const chartCard = {
-  width: "100%",
-  background: "var(--surface)",
-  borderRadius: "12px",
-  padding: "20px",
-  border: "1px solid var(--border)",
-  boxShadow: "0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.04)",
-  boxSizing: "border-box",
-};
-
-const scoreCardStyle = {
-  flex: 1,
-  padding: "12px",
-  borderRadius: "10px",
-  background: "var(--bg)",
-  border: "1px solid var(--border)",
-  textAlign: "center",
-};
 
 export default function TriviaPanel({ triviaStats }) {
   const difficultyCounts = triviaStats?.difficultyCounts ?? [];
@@ -42,30 +21,30 @@ export default function TriviaPanel({ triviaStats }) {
   const colors = ["#22c55e", "#f59e0b", "#ef4444"];
 
   return (
-    <div style={{ width: "100%" }}>
+    <div className="w-full">
       <SectionTitle title="Trivia Analytics" />
 
-      <div style={{ display: "flex", gap: "10px", marginBottom: "16px" }}>
-        <div style={scoreCardStyle}>
-          <p>Total Questions</p>
-          <strong>{total}</strong>
+      <div className="flex gap-2.5 mb-4 flex-wrap">
+        <div className="flex-1 min-w-[100px] p-3 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center">
+          <p className="m-0 text-sm text-slate-500 dark:text-slate-400">Total Questions</p>
+          <strong className="block mt-1 text-xl text-slate-900 dark:text-slate-100">{total}</strong>
         </div>
-        <div style={scoreCardStyle}>
-          <p>Easy</p>
-          <strong>{easy}</strong>
+        <div className="flex-1 min-w-[100px] p-3 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center">
+          <p className="m-0 text-sm text-slate-500 dark:text-slate-400">Easy</p>
+          <strong className="block mt-1 text-xl text-green-500">{easy}</strong>
         </div>
-        <div style={scoreCardStyle}>
-          <p>Medium</p>
-          <strong>{medium}</strong>
+        <div className="flex-1 min-w-[100px] p-3 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center">
+          <p className="m-0 text-sm text-slate-500 dark:text-slate-400">Medium</p>
+          <strong className="block mt-1 text-xl text-amber-500">{medium}</strong>
         </div>
-        <div style={scoreCardStyle}>
-          <p>Hard</p>
-          <strong>{hard}</strong>
+        <div className="flex-1 min-w-[100px] p-3 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center">
+          <p className="m-0 text-sm text-slate-500 dark:text-slate-400">Hard</p>
+          <strong className="block mt-1 text-xl text-red-500">{hard}</strong>
         </div>
       </div>
 
-      <div style={chartCard}>
-        <p style={{ fontWeight: 600, marginBottom: 10 }}>Questions by Difficulty</p>
+      <div className="w-full bg-white dark:bg-slate-800 rounded-xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm mb-4">
+        <p className="m-0 mb-2.5 font-semibold text-[15px] text-slate-900 dark:text-slate-100">Questions by Difficulty</p>
 
         <ResponsiveContainer width="100%" height={320}>
           <PieChart>
@@ -78,30 +57,37 @@ export default function TriviaPanel({ triviaStats }) {
               label
             >
               {data.map((_, index) => (
-                <Cell key={index} fill={colors[index]} />
+                <Cell key={index} fill={colors[index]} stroke="var(--color-surface)" strokeWidth={2} />
               ))}
             </Pie>
-            <Tooltip />
+            <Tooltip
+              contentStyle={{
+                background: "var(--color-surface)", // Need to use tailwind classes where possible, inline for recharts
+                color: "var(--color-text-primary)",
+                border: "1px solid var(--color-border)",
+                borderRadius: '0.5rem',
+              }}
+            />
           </PieChart>
         </ResponsiveContainer>
       </div>
 
-      <div style={{ ...chartCard, marginTop: "16px" }}>
-        <p style={{ fontWeight: 600, marginBottom: 10 }}>Question Results</p>
+      <div className="w-full bg-white dark:bg-slate-800 rounded-xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm">
+        <p className="m-0 mb-2.5 font-semibold text-[15px] text-slate-900 dark:text-slate-100">Question Results</p>
 
         {questions.length > 0 ? (
-          <ul style={{ margin: 0, paddingLeft: "20px" }}>
+          <ul className="m-0 pl-5 text-sm text-slate-600 dark:text-slate-300">
             {questions.map((q, idx) => (
-              <li key={idx} style={{ marginBottom: "8px" }}>
+              <li key={idx} className="mb-2">
                 <span>{q.question}</span>{" "}
-                <strong style={{ color: q.answer === "True" ? "var(--success)" : "var(--danger)" }}>
+                <strong className={q.answer === "True" ? "text-green-500" : "text-red-500"}>
                   ({q.answer})
                 </strong>
               </li>
             ))}
           </ul>
         ) : (
-          <p style={{ color: "#94a3b8", fontSize: "14px" }}>
+          <p className="text-slate-400 text-sm m-0">
             No trivia data available — API may be rate limited. Try refreshing in a moment.
           </p>
         )}

@@ -1,5 +1,3 @@
-
-
 import {
   BarChart,
   Bar,
@@ -13,24 +11,6 @@ import {
 import SectionTitle from "../shared/SectionTitle";
 import StatCard from "../shared/StatCard";
 import { TrendingUp, TrendingDown, Users } from "lucide-react";
-
-const chartCard = {
-  width: "100%",
-  background: "var(--surface)",
-  borderRadius: "12px",
-  padding: "20px",
-  border: "1px solid var(--border)",
-  boxShadow: "0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04)",
-  boxSizing: "border-box",
-};
-
-const statGrid = {
-  display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-  gap: "16px",
-  width: "100%",
-  marginBottom: "16px",
-};
 
 const getColor = (value) => {
   if (value >= 80) return "#22c55e";
@@ -50,67 +30,66 @@ export default function ProductivityPanel({ productivityStats }) {
   const lowPerformers = ranked.filter((u) => u.percentage < 50).length;
 
   return (
-    <div style={{ width: "100%" }}>
+    <div className="w-full">
       <SectionTitle title="Productivity" />
 
-      <div style={statGrid}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full mb-4">
         <StatCard title="Avg Completion Rate" value={`${avgRate}%`} icon={Users} />
         <StatCard title="High Performers (≥80%)" value={highPerformers} icon={TrendingUp} />
         <StatCard title="Low Performers (<50%)" value={lowPerformers} icon={TrendingDown} />
       </div>
 
-      <div style={chartCard}>
-        <p style={{ margin: "0 0 16px", fontWeight: 600, fontSize: "15px", color: "var(--text-primary)" }}>
+      <div className="w-full bg-white dark:bg-slate-800 rounded-xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm">
+        <p className="m-0 mb-4 font-semibold text-[15px] text-slate-900 dark:text-slate-100">
           Completion Rate by User (Top 10)
         </p>
 
-        <div style={{ display: "flex", gap: "16px", marginBottom: "12px", flexWrap: "wrap" }}>
+        <div className="flex flex-wrap gap-4 mb-3">
           {[
             { color: "#22c55e", label: "High (≥80%)" },
             { color: "#f59e0b", label: "Medium (50–79%)" },
             { color: "#ef4444", label: "Low (<50%)" },
           ].map(({ color, label }) => (
-            <div key={label} style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+            <div key={label} className="flex items-center gap-1.5">
               <span
-                style={{
-                  width: "10px",
-                  height: "10px",
-                  borderRadius: "2px",
-                  background: color,
-                  display: "inline-block",
-                }}
+                className="w-2.5 h-2.5 rounded-sm inline-block"
+                style={{ background: color }}
               />
-              <span style={{ fontSize: "12px", color: "var(--text-secondary)" }}>{label}</span>
+              <span className="text-xs text-slate-500 dark:text-slate-400">{label}</span>
             </div>
           ))}
         </div>
 
-        <div style={{ width: "100%", height: 350, minWidth: 0 }}>
+        <div className="w-full h-[350px] min-w-0">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={chartData} layout="vertical">
               <XAxis
                 type="number"
                 domain={[0, 100]}
                 unit="%"
-                tick={{ fill: "var(--text-secondary)" }}
-                axisLine={{ stroke: "var(--border)" }}
-                tickLine={{ stroke: "var(--border)" }}
+                tick={{ fill: "currentColor" }}
+                className="text-slate-500 dark:text-slate-400"
+                axisLine={{ stroke: "currentColor", opacity: 0.2 }}
+                tickLine={{ stroke: "currentColor", opacity: 0.2 }}
               />
               <YAxis
                 dataKey="userId"
                 type="category"
                 width={60}
-                tick={{ fill: "var(--text-secondary)" }}
-                axisLine={{ stroke: "var(--border)" }}
-                tickLine={{ stroke: "var(--border)" }}
+                tick={{ fill: "currentColor" }}
+                className="text-slate-500 dark:text-slate-400"
+                axisLine={{ stroke: "currentColor", opacity: 0.2 }}
+                tickLine={{ stroke: "currentColor", opacity: 0.2 }}
               />
               <Tooltip
                 formatter={(value) => `${value}%`}
                 contentStyle={{
-                  background: "var(--surface)",
-                  color: "var(--text-primary)",
-                  border: "1px solid var(--border)",
+                  background: "var(--color-surface)", // Need to use tailwind classes where possible, inline for recharts
+                  color: "var(--color-text-primary)",
+                  border: "1px solid var(--color-border)",
+                  borderRadius: '0.5rem',
                 }}
+                cursor={{ fill: 'rgba(148, 163, 184, 0.1)' }}
               />
               <Bar dataKey="percentage" radius={[0, 6, 6, 0]}>
                 {chartData.map((entry, index) => (

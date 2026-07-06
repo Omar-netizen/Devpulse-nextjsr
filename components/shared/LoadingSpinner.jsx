@@ -1,59 +1,20 @@
 export default function LoadingSpinner() {
   return (
     <div
-      style={{
-        minHeight: "100vh",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        background: "var(--bg)",
-        fontFamily: "system-ui, 'Segoe UI', Roboto, sans-serif",
-        gap: "24px",
-      }}
+      className="min-h-screen flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-900 font-sans gap-6"
     >
-      <style>
-        {`
-          @keyframes devpulse-spin {
-            to { transform: rotate(360deg); }
-          }
-          @keyframes devpulse-pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
-          }
-        `}
-      </style>
-
       <div
-        style={{
-          width: "48px",
-          height: "48px",
-          border: "3px solid var(--border)",
-          borderTopColor: "#3b82f6",
-          borderRadius: "50%",
-          animation: "devpulse-spin 0.8s linear infinite",
-        }}
+        className="w-12 h-12 border-4 border-slate-200 dark:border-slate-700 border-t-sky-500 rounded-full animate-spin"
       />
 
-      <div style={{ textAlign: "center" }}>
+      <div className="text-center">
         <p
-          style={{
-            margin: 0,
-            fontSize: "18px",
-            fontWeight: 600,
-            color: "var(--text-primary)",
-            letterSpacing: "-0.01em",
-          }}
+          className="m-0 text-lg font-semibold text-slate-900 dark:text-slate-100 tracking-tight"
         >
           Loading DevPulse Dashboard
         </p>
         <p
-          style={{
-            margin: "8px 0 0",
-            fontSize: "14px",
-            color: "var(--text-secondary)",
-            animation: "devpulse-pulse 1.5s ease-in-out infinite",
-          }}
+          className="mt-2 mb-0 text-sm text-slate-500 dark:text-slate-400 animate-pulse"
         >
           Fetching analytics data…
         </p>
