@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
+import ThemeToggle from '@/components/shared/ThemeToggle';
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -54,13 +55,16 @@ const RegisterPage = () => {
   const rules = passwordRules(form.password);
 
   return (
-    <div style={styles.container}>
-      <div style={styles.card}>
-        <h2 style={styles.title}>Create Account</h2>
-        {error && <p style={styles.error}>{error}</p>}
+    <div className="flex justify-center items-center min-h-screen bg-slate-50 dark:bg-slate-900 relative p-4">
+      <div className="absolute top-4 right-4">
+        <ThemeToggle />
+      </div>
+      <div className="bg-white dark:bg-slate-800 p-8 rounded-xl w-full max-w-sm shadow-md text-slate-900 dark:text-slate-100">
+        <h2 className="text-center mb-6 text-sky-500 font-bold text-2xl">Create Account</h2>
+        {error && <p className="text-red-500 mb-4 text-center">{error}</p>}
         <form onSubmit={handleSubmit}>
           <input
-            style={styles.input}
+            className="w-full p-3 mb-4 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500 transition-shadow"
             name="name"
             placeholder="Name"
             value={form.name}
@@ -68,7 +72,7 @@ const RegisterPage = () => {
             required
           />
           <input
-            style={styles.input}
+            className="w-full p-3 mb-4 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500 transition-shadow"
             name="email"
             type="email"
             placeholder="Email"
@@ -77,9 +81,9 @@ const RegisterPage = () => {
             required
           />
 
-          <div style={{ position: 'relative', marginBottom: '0.5rem' }}>
+          <div className="relative mb-2">
             <input
-              style={{ ...styles.input, marginBottom: 0 }}
+              className="w-full p-3 pr-12 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500 transition-shadow"
               name="password"
               type={showPassword ? 'text' : 'password'}
               placeholder="Password"
@@ -90,61 +94,40 @@ const RegisterPage = () => {
             />
             <span
               onClick={() => setShowPassword(prev => !prev)}
-              style={styles.eyeToggle}
+              className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-slate-500 dark:text-slate-400 text-sm select-none"
             >
               {showPassword ? 'Hide' : 'Show'}
             </span>
           </div>
 
           {showRules && (
-            <ul style={styles.rulesList}>
+            <ul className="list-none p-0 mt-2 mb-4 text-xs">
               {rules.map((rule, i) => (
-                <li key={i} style={{ color: rule.test ? '#4ade80' : '#94a3b8', marginBottom: '3px' }}>
+                <li key={i} className={`mb-1 ${rule.test ? 'text-green-500' : 'text-slate-500 dark:text-slate-400'}`}>
                   {rule.test ? '✓' : '○'} {rule.text}
                 </li>
               ))}
             </ul>
           )}
 
-          <button style={styles.button} type="submit" disabled={loading}>
+          <button 
+            className="w-full p-3 mt-4 bg-sky-500 hover:bg-sky-600 text-white dark:text-slate-900 border-none rounded-lg font-bold cursor-pointer transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
+            type="submit" disabled={loading}>
             {loading ? 'Registering...' : 'Register'}
           </button>
         </form>
-       <p
-  style={{
-    marginTop: '1.25rem',
-    textAlign: 'center',
-    fontSize: '0.95rem',
-    color: '#d1d5db',
-  }}
->
-  Already have an account?{' '}
-  <Link
-    href="/login"
-    style={{
-      color: '#ffffff',
-      fontWeight: 'bold',
-      textDecoration: 'underline',
-      textUnderlineOffset: '3px',
-    }}
-  >
-    Login
-  </Link>
-</p>
+        <p className="mt-5 text-center text-sm text-slate-500 dark:text-slate-300">
+          Already have an account?{' '}
+          <Link
+            href="/login"
+            className="font-bold text-sky-600 dark:text-white underline underline-offset-4"
+          >
+            Login
+          </Link>
+        </p>
       </div>
     </div>
   );
-};
-
-const styles = {
-  container: { display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', background: '#0f172a' },
-  card: { background: '#1e293b', padding: '2rem', borderRadius: '12px', width: '360px', color: '#f1f5f9' },
-  title: { textAlign: 'center', marginBottom: '1.5rem', color: '#38bdf8' },
-  input: { width: '100%', padding: '0.75rem', marginBottom: '1rem', borderRadius: '8px', border: '1px solid #334155', background: '#0f172a', color: '#f1f5f9', boxSizing: 'border-box' },
-  button: { width: '100%', padding: '0.75rem', marginTop: '1rem', background: '#38bdf8', color: '#0f172a', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' },
-  error: { color: '#f87171', marginBottom: '1rem', textAlign: 'center' },
-  eyeToggle: { position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer', color: '#64748b', fontSize: '13px', userSelect: 'none' },
-  rulesList: { listStyle: 'none', padding: 0, margin: '0.5rem 0 0', fontSize: '12px' }
 };
 
 export default RegisterPage;

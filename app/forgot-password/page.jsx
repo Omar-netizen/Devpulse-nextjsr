@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import ThemeToggle from '@/components/shared/ThemeToggle';
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -33,43 +34,40 @@ const ForgotPasswordPage = () => {
   };
 
   return (
-    <div style={styles.container}>
-      <div style={styles.card}>
-        <h2 style={styles.title}>Forgot Password</h2>
-        <p style={{ color: '#94a3b8', fontSize: '14px', textAlign: 'center', marginBottom: '1.5rem' }}>
+    <div className="flex justify-center items-center min-h-screen bg-slate-50 dark:bg-slate-900 relative p-4">
+      <div className="absolute top-4 right-4">
+        <ThemeToggle />
+      </div>
+      <div className="bg-white dark:bg-slate-800 p-8 rounded-xl w-full max-w-sm shadow-md text-slate-900 dark:text-slate-100">
+        <h2 className="text-center mb-2 text-sky-500 font-bold text-2xl">Forgot Password</h2>
+        <p className="text-slate-500 dark:text-slate-400 text-sm text-center mb-6">
           Enter your email and we'll send you a reset link.
         </p>
-        {error && <p style={styles.error}>{error}</p>}
-        {message && <p style={styles.success}>{message}</p>}
+        {error && <p className="text-red-500 mb-4 text-center">{error}</p>}
+        {message && <p className="text-green-500 mb-4 text-center">{message}</p>}
         <form onSubmit={handleSubmit}>
           <input
-            style={styles.input}
+            className="w-full p-3 mb-4 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500 transition-shadow"
             type="email"
             placeholder="Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
           />
-          <button style={styles.button} type="submit" disabled={loading}>
+          <button 
+            className="w-full p-3 bg-sky-500 hover:bg-sky-600 text-white dark:text-slate-900 border-none rounded-lg font-bold cursor-pointer transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
+            type="submit" disabled={loading}>
             {loading ? 'Sending...' : 'Send Reset Link'}
           </button>
         </form>
-        <p style={{ marginTop: '1rem', textAlign: 'center', fontSize: '14px' }}>
-          <Link href="/login" style={{ color: '#38bdf8' }}>Back to Login</Link>
+        <p className="mt-4 text-center text-sm">
+          <Link href="/login" className="text-sky-600 dark:text-sky-400 hover:underline">
+            Back to Login
+          </Link>
         </p>
       </div>
     </div>
   );
-};
-
-const styles = {
-  container: { display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', background: '#0f172a' },
-  card: { background: '#1e293b', padding: '2rem', borderRadius: '12px', width: '360px', color: '#f1f5f9' },
-  title: { textAlign: 'center', marginBottom: '0.5rem', color: '#38bdf8' },
-  input: { width: '100%', padding: '0.75rem', marginBottom: '1rem', borderRadius: '8px', border: '1px solid #334155', background: '#0f172a', color: '#f1f5f9', boxSizing: 'border-box' },
-  button: { width: '100%', padding: '0.75rem', background: '#38bdf8', color: '#0f172a', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' },
-  error: { color: '#f87171', marginBottom: '1rem', textAlign: 'center' },
-  success: { color: '#4ade80', marginBottom: '1rem', textAlign: 'center' }
 };
 
 export default ForgotPasswordPage;

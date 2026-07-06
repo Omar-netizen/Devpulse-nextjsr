@@ -32,20 +32,26 @@ export default function PostsPanel() {
       : savedPosts.map((sp) => ({ id: sp.postId, title: sp.title, body: sp.body, userId: sp.userId }));
 
   return (
-    <div style={{ width: '100%' }}>
+    <div className="w-full">
       <SectionTitle title="Posts" />
 
       {/* Tab bar */}
-      <div style={styles.tabBar}>
+      <div className="flex gap-1 mb-6 border-b border-slate-200 dark:border-slate-700 pb-0">
         {TABS.map((tab) => (
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
-            style={activeTab === tab.key ? styles.tabActive : styles.tab}
+            className={`inline-flex items-center gap-1.5 px-4.5 py-2.5 text-sm cursor-pointer rounded-none transition-colors border-none border-b-2 -mb-px ${
+              activeTab === tab.key
+                ? 'font-semibold text-sky-500 border-sky-500 bg-transparent'
+                : 'font-medium text-slate-500 dark:text-slate-400 border-transparent bg-transparent hover:text-slate-700 dark:hover:text-slate-200'
+            }`}
           >
             {tab.label}
             {tab.key === 'saved' && savedPosts.length > 0 && (
-              <span style={styles.badge}>{savedPosts.length}</span>
+              <span className="text-[11px] font-semibold text-white bg-sky-500 rounded-full px-2 py-0.5 leading-relaxed">
+                {savedPosts.length}
+              </span>
             )}
           </button>
         ))}
@@ -53,23 +59,24 @@ export default function PostsPanel() {
 
       {/* Content */}
       {(loading || (activeTab === 'saved' && savedLoading)) && (
-        <div style={styles.centered}>
-          <Loader2 size={28} style={{ animation: 'spin 1s linear infinite', color: '#3b82f6' }} />
-          <p style={styles.hint}>Loading posts…</p>
-          <style>{`@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }`}</style>
+        <div className="flex flex-col items-center justify-center py-15 px-5 gap-3">
+          <Loader2 size={28} className="animate-spin text-sky-500" />
+          <p className="text-sm text-slate-500 dark:text-slate-400 text-center max-w-xs m-0">
+            Loading posts…
+          </p>
         </div>
       )}
 
       {error && (
-        <div style={styles.centered}>
-          <p style={{ color: '#ef4444', fontSize: '14px' }}>Failed to load posts: {error}</p>
+        <div className="flex flex-col items-center justify-center py-15 px-5 gap-3">
+          <p className="text-red-500 text-sm">Failed to load posts: {error}</p>
         </div>
       )}
 
       {!loading && !error && !(activeTab === 'saved' && savedLoading) && displayedPosts.length === 0 && (
-        <div style={styles.centered}>
-          <Inbox size={40} color="#cbd5e1" />
-          <p style={styles.hint}>
+        <div className="flex flex-col items-center justify-center py-15 px-5 gap-3">
+          <Inbox size={40} className="text-slate-300 dark:text-slate-600" />
+          <p className="text-sm text-slate-500 dark:text-slate-400 text-center max-w-xs m-0">
             {activeTab === 'saved'
               ? "You haven't saved any posts yet. Browse All Posts and hit Save."
               : 'No posts found.'}
@@ -78,7 +85,7 @@ export default function PostsPanel() {
       )}
 
       {!loading && !error && !(activeTab === 'saved' && savedLoading) && displayedPosts.length > 0 && (
-        <div style={styles.grid}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full">
           {displayedPosts.map((post) => (
             <PostCard
               key={post.id}
@@ -93,74 +100,3 @@ export default function PostsPanel() {
     </div>
   );
 }
-
-const styles = {
-  tabBar: {
-    display: 'flex',
-    gap: '4px',
-    marginBottom: '24px',
-    borderBottom: '1px solid var(--border)',
-    paddingBottom: '0',
-  },
-  tab: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '6px',
-    padding: '10px 18px',
-    fontSize: '14px',
-    fontWeight: 500,
-    color: 'var(--text-secondary)',
-    background: 'transparent',
-    border: 'none',
-    borderBottom: '2px solid transparent',
-    marginBottom: '-1px',
-    cursor: 'pointer',
-    borderRadius: '0',
-    transition: 'color 0.15s',
-  },
-  tabActive: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '6px',
-    padding: '10px 18px',
-    fontSize: '14px',
-    fontWeight: 600,
-    color: '#3b82f6',
-    background: 'transparent',
-    border: 'none',
-    borderBottom: '2px solid #3b82f6',
-    marginBottom: '-1px',
-    cursor: 'pointer',
-    borderRadius: '0',
-  },
-  badge: {
-    fontSize: '11px',
-    fontWeight: 600,
-    color: '#ffffff',
-    background: '#3b82f6',
-    borderRadius: '20px',
-    padding: '1px 7px',
-    lineHeight: '1.6',
-  },
-  grid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-    gap: '16px',
-    width: '100%',
-  },
-  centered: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: '60px 20px',
-    gap: '12px',
-  },
-  hint: {
-    fontSize: '14px',
-    color: 'var(--text-secondary)',
-    textAlign: 'center',
-    maxWidth: '320px',
-    margin: 0,
-  },
-};

@@ -1,26 +1,13 @@
 export default function SectionTitle({ title }) {
   return (
-    <div style={{ marginBottom: "16px" }}>
+    <div className="mb-4">
       <h2
-        style={{
-          margin: 0,
-          fontSize: "22px",
-          fontWeight: 600,
-          color: "var(--text-primary)",
-          letterSpacing: "-0.02em",
-          lineHeight: 1.3,
-        }}
+        className="m-0 text-[22px] font-semibold text-slate-900 dark:text-slate-100 tracking-tight leading-snug"
       >
         {title}
       </h2>
       <div
-        style={{
-          width: "40px",
-          height: "3px",
-          background: "linear-gradient(90deg, #3b82f6, #6366f1)",
-          borderRadius: "2px",
-          marginTop: "8px",
-        }}
+        className="w-10 h-[3px] bg-gradient-to-r from-blue-500 to-indigo-500 rounded-sm mt-2"
       />
     </div>
   );

@@ -14,35 +14,6 @@ import SectionTitle from "../shared/SectionTitle";
 import StatCard from "../shared/StatCard";
 import { Globe, Users } from "lucide-react";
 
-const chartCard = {
-  width: "100%",
-  background: "var(--surface)",
-  borderRadius: "12px",
-  padding: "20px",
-  border: "1px solid var(--border)",
-  boxShadow: "0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.04)",
-  boxSizing: "border-box",
-};
-
-const statGrid = {
-  display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
-  gap: "16px",
-  marginBottom: "16px",
-  width: "100%",
-};
-
-const countryCardStyle = {
-  background: "var(--surface)",
-  borderRadius: "10px",
-  padding: "14px 16px",
-  border: "1px solid var(--border)",
-  boxShadow: "0 1px 3px rgba(0, 0, 0, 0.04)",
-  display: "flex",
-  flexDirection: "column",
-  gap: "4px",
-};
-
 export default function CountriesPanel({ countryStats }) {
   const [search, setSearch] = useState("");
   const [searchFocused, setSearchFocused] = useState(false);
@@ -60,10 +31,10 @@ export default function CountriesPanel({ countryStats }) {
   }));
 
   return (
-    <div style={{ width: "100%" }}>
+    <div className="w-full">
       <SectionTitle title="Countries" />
 
-      <div style={statGrid}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full mb-4">
         <StatCard
           title="Total Countries"
           value={countryStats?.totalCountries ?? 0}
@@ -76,39 +47,44 @@ export default function CountriesPanel({ countryStats }) {
         />
       </div>
 
-      <div style={{ ...chartCard, marginBottom: "16px" }}>
-        <p style={{ margin: "0 0 16px", fontSize: "15px", fontWeight: 600, color: "var(--text-primary)" }}>
+      <div className="w-full bg-white dark:bg-slate-800 rounded-xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm mb-4">
+        <p className="m-0 mb-4 font-semibold text-[15px] text-slate-900 dark:text-slate-100">
           Top 5 Asian Countries by Population
         </p>
 
-        <div style={{ width: "100%", height: 350, minWidth: 0 }}>
+        <div className="w-full h-[350px] min-w-0">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart  data={chartData}
-  margin={{
-    top: 10,
-    right: 20,
-    left: 50,
-    bottom: 10,
-  }}
->
+            <BarChart
+              data={chartData}
+              margin={{
+                top: 10,
+                right: 20,
+                left: 50,
+                bottom: 10,
+              }}
+            >
               <XAxis
                 dataKey="country"
-                tick={{ fill: "var(--text-secondary)" }}
-                axisLine={{ stroke: "var(--border)" }}
-                tickLine={{ stroke: "var(--border)" }}
+                tick={{ fill: "currentColor" }}
+                className="text-slate-500 dark:text-slate-400"
+                axisLine={{ stroke: "currentColor", opacity: 0.2 }}
+                tickLine={{ stroke: "currentColor", opacity: 0.2 }}
               />
               <YAxis
-                tick={{ fill: "var(--text-secondary)" }}
-                axisLine={{ stroke: "var(--border)" }}
-                tickLine={{ stroke: "var(--border)" }}
+                tick={{ fill: "currentColor" }}
+                className="text-slate-500 dark:text-slate-400"
+                axisLine={{ stroke: "currentColor", opacity: 0.2 }}
+                tickLine={{ stroke: "currentColor", opacity: 0.2 }}
               />
               <Tooltip
                 formatter={(value) => value.toLocaleString()}
                 contentStyle={{
-                  background: "var(--surface)",
-                  color: "var(--text-primary)",
-                  border: "1px solid var(--border)",
+                  background: "var(--color-surface)", // Need to use tailwind classes where possible, inline for recharts
+                  color: "var(--color-text-primary)",
+                  border: "1px solid var(--color-border)",
+                  borderRadius: '0.5rem',
                 }}
+                cursor={{ fill: 'rgba(148, 163, 184, 0.1)' }}
               />
               <Bar dataKey="population" fill="#0ea5e9" radius={[4, 4, 0, 0]} />
             </BarChart>
@@ -116,28 +92,12 @@ export default function CountriesPanel({ countryStats }) {
         </div>
       </div>
 
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          alignItems: "center",
-          gap: "12px",
-          marginBottom: "16px",
-          width: "100%",
-        }}
-      >
-        <div style={{ position: "relative", flex: "1 1 280px", minWidth: "0" }}>
+      <div className="flex flex-wrap items-center gap-3 mb-4 w-full">
+        <div className="relative flex-1 min-w-[280px]">
           <span
-            style={{
-              position: "absolute",
-              left: "14px",
-              top: "50%",
-              transform: "translateY(-50%)",
-              color: searchFocused ? "#3b82f6" : "#94a3b8",
-              fontSize: "16px",
-              pointerEvents: "none",
-              transition: "color 0.2s ease",
-            }}
+            className={`absolute left-3.5 top-1/2 -translate-y-1/2 text-lg pointer-events-none transition-colors ${
+              searchFocused ? "text-sky-500" : "text-slate-400"
+            }`}
           >
             ⌕
           </span>
@@ -149,41 +109,19 @@ export default function CountriesPanel({ countryStats }) {
             onChange={(e) => setSearch(e.target.value)}
             onFocus={() => setSearchFocused(true)}
             onBlur={() => setSearchFocused(false)}
-            style={{
-              width: "100%",
-              padding: "12px 16px 12px 40px",
-              fontSize: "14px",
-              color: "var(--text-primary)",
-              background: "var(--surface)",
-              border: `1px solid ${searchFocused ? "#93c5fd" : "var(--border)"}`,
-              borderRadius: "10px",
-              outline: "none",
-              boxShadow: searchFocused
-                ? "0 0 0 3px rgba(59, 130, 246, 0.12)"
-                : "0 1px 3px rgba(0, 0, 0, 0.04)",
-              transition: "all 0.2s ease",
-              boxSizing: "border-box",
-            }}
+            className={`w-full py-3 pr-4 pl-10 text-sm text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-800 rounded-lg outline-none transition-all ${
+              searchFocused
+                ? "border border-sky-300 dark:border-sky-700 ring-4 ring-sky-500/10"
+                : "border border-slate-200 dark:border-slate-700 shadow-sm"
+            }`}
           />
         </div>
 
-        <div
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "8px",
-            padding: "8px 16px",
-            background: "var(--surface)",
-            border: "1px solid var(--border)",
-            borderRadius: "999px",
-            boxShadow: "0 1px 3px rgba(0, 0, 0, 0.04)",
-            flexShrink: 0,
-          }}
-        >
-          <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#22c55e" }} />
-          <span style={{ fontSize: "14px", fontWeight: 500, color: "var(--text-secondary)" }}>
+        <div className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full shadow-sm shrink-0">
+          <span className="w-2 h-2 rounded-full bg-green-500" />
+          <span className="text-sm font-medium text-slate-500 dark:text-slate-400">
             Showing{" "}
-            <strong style={{ color: "var(--text-primary)", fontWeight: 700 }}>
+            <strong className="text-slate-900 dark:text-slate-100 font-bold">
               {filteredCountries.length}
             </strong>{" "}
             {filteredCountries.length === 1 ? "country" : "countries"}
@@ -192,43 +130,36 @@ export default function CountriesPanel({ countryStats }) {
       </div>
 
       {filteredCountries.length === 0 ? (
-        <div style={{ ...chartCard, textAlign: "center", padding: "32px 20px" }}>
-          <p style={{ margin: 0, fontSize: "16px", fontWeight: 600, color: "var(--text-primary)" }}>
+        <div className="w-full bg-white dark:bg-slate-800 rounded-xl p-8 border border-slate-200 dark:border-slate-700 shadow-sm text-center">
+          <p className="m-0 text-base font-semibold text-slate-900 dark:text-slate-100">
             No countries match your search
           </p>
-          <p style={{ margin: "6px 0 0", fontSize: "14px", color: "var(--text-secondary)" }}>
+          <p className="mt-1.5 mb-0 text-sm text-slate-500 dark:text-slate-400">
             Try a different name or clear the search field
           </p>
         </div>
       ) : (
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-            gap: "12px",
-            width: "100%",
-          }}
-        >
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 w-full">
           {filteredCountries.map((country, idx) => (
-            <div key={idx} style={countryCardStyle}>
-              <p style={{ margin: 0, fontWeight: 600, fontSize: "15px", color: "var(--text-primary)" }}>
+            <div key={idx} className="bg-white dark:bg-slate-800 rounded-lg p-3.5 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col gap-1 hover:shadow-md transition-shadow">
+              <p className="m-0 font-semibold text-[15px] text-slate-900 dark:text-slate-100">
                 {country.name.common}
               </p>
-              <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)" }}>
+              <p className="m-0 text-[13px] text-slate-500 dark:text-slate-400">
                 Population:{" "}
-                <strong style={{ color: "var(--text-primary)" }}>
+                <strong className="text-slate-900 dark:text-slate-100 font-medium">
                   {country.population.toLocaleString()}
                 </strong>
               </p>
               {country.capital?.[0] && (
-                <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)" }}>
+                <p className="m-0 text-[13px] text-slate-500 dark:text-slate-400">
                   Capital:{" "}
-                  <strong style={{ color: "var(--text-primary)" }}>{country.capital[0]}</strong>
+                  <strong className="text-slate-900 dark:text-slate-100 font-medium">{country.capital[0]}</strong>
                 </p>
               )}
-              <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)" }}>
+              <p className="m-0 text-[13px] text-slate-500 dark:text-slate-400">
                 Region:{" "}
-                <strong style={{ color: "var(--text-primary)" }}>{country.region}</strong>
+                <strong className="text-slate-900 dark:text-slate-100 font-medium">{country.region}</strong>
               </p>
             </div>
           ))}

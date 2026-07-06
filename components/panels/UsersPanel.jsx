@@ -3,91 +3,61 @@ import SectionTitle from "../shared/SectionTitle";
 import StatCard from "../shared/StatCard";
 import { Users, Mail, Building2, Globe } from "lucide-react";
 
-const statGrid = {
-  display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-  gap: "16px",
-  width: "100%",
-  marginBottom: "16px",
-};
-
-const cardStyle = {
-  background: "var(--surface)",
-  borderRadius: "10px",
-  padding: "14px 16px",
-  border: "1px solid var(--border)",
-  boxShadow: "0 1px 3px rgba(0,0,0,0.04)",
-  display: "flex",
-  flexDirection: "column",
-  gap: "4px",
-};
-
-const sectionCard = {
-  width: "100%",
-  background: "var(--surface)",
-  borderRadius: "12px",
-  padding: "20px",
-  border: "1px solid var(--border)",
-  boxShadow: "0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04)",
-  boxSizing: "border-box",
-  marginBottom: "16px",
-};
-
 export default function UsersPanel({ userStats }) {
   return (
-    <div style={{ width: "100%" }}>
+    <div className="w-full">
       <SectionTitle title="Users" />
 
-      <div style={statGrid}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full mb-4">
         <StatCard title="Total Users" value={userStats?.totalUsers ?? 0} icon={Users} />
         <StatCard title=".biz Emails" value={userStats?.bizUsers ?? 0} icon={Mail} />
         <StatCard title="Companies" value={userStats?.companies ?? 0} icon={Building2} />
         <StatCard title="Has Website" value={userStats?.hasWebsite ?? 0} icon={Globe} />
       </div>
 
-      <div style={sectionCard}>
-        <p style={{ margin: "0 0 12px", fontWeight: 600, fontSize: "15px", color: "var(--text-primary)" }}>
+      <div className="w-full bg-white dark:bg-slate-800 rounded-xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm mb-4">
+        <p className="m-0 mb-3 font-semibold text-[15px] text-slate-900 dark:text-slate-100">
           Companies
         </p>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+        <div className="flex flex-wrap gap-2">
           {userStats?.companyList?.map((company, idx) => (
             <Badge key={idx} text={company} />
           ))}
         </div>
       </div>
 
-      <div style={sectionCard}>
-        <p style={{ margin: "0 0 12px", fontWeight: 600, fontSize: "15px", color: "var(--text-primary)" }}>
+      <div className="w-full bg-white dark:bg-slate-800 rounded-xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm mb-4">
+        <p className="m-0 mb-3 font-semibold text-[15px] text-slate-900 dark:text-slate-100">
           Website Check
         </p>
-        <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-          <div style={{ ...cardStyle, flex: 1 }}>
-            <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)" }}>Has Website</p>
-            <strong style={{ fontSize: "20px", color: "var(--success)" }}>
+        <div className="flex flex-col sm:flex-row gap-3 flex-wrap">
+          <div className="bg-slate-50 dark:bg-slate-900/50 rounded-lg p-3.5 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col gap-1 flex-1">
+            <p className="m-0 text-[13px] text-slate-500 dark:text-slate-400">Has Website</p>
+            <strong className="text-xl text-green-500 dark:text-green-400">
               {userStats?.hasWebsite ?? 0}
             </strong>
           </div>
-          <div style={{ ...cardStyle, flex: 1 }}>
-            <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)" }}>No Website</p>
-            <strong style={{ fontSize: "20px", color: "var(--danger)" }}>
+          <div className="bg-slate-50 dark:bg-slate-900/50 rounded-lg p-3.5 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col gap-1 flex-1">
+            <p className="m-0 text-[13px] text-slate-500 dark:text-slate-400">No Website</p>
+            <strong className="text-xl text-red-500 dark:text-red-400">
               {(userStats?.totalUsers ?? 0) - (userStats?.hasWebsite ?? 0)}
             </strong>
           </div>
         </div>
       </div>
 
-      <div style={sectionCard}>
-        <p style={{ margin: "0 0 12px", fontWeight: 600, fontSize: "15px", color: "var(--text-primary)" }}>
+      <div className="w-full bg-white dark:bg-slate-800 rounded-xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm mb-4">
+        <p className="m-0 mb-3 font-semibold text-[15px] text-slate-900 dark:text-slate-100">
           .biz Users
         </p>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "12px" }}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {userStats?.bizUserList?.map((user, idx) => (
-            <div key={idx} style={cardStyle}>
-              <p style={{ margin: 0, fontWeight: 600, fontSize: "15px", color: "var(--text-primary)" }}>
+            <div key={idx} className="bg-slate-50 dark:bg-slate-900/50 rounded-lg p-3.5 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col gap-1">
+              <p className="m-0 font-semibold text-[15px] text-slate-900 dark:text-slate-100">
                 {user.name}
               </p>
-              <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)" }}>{user.email}</p>
-              <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)" }}>
+              <p className="m-0 text-[13px] text-slate-500 dark:text-slate-400">{user.email}</p>
+              <p className="m-0 text-[13px] text-slate-500 dark:text-slate-400">
                 {user.company.name}
               </p>
             </div>
