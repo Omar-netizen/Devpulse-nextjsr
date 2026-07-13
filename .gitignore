@@ -47,3 +47,18 @@ backend/node_modules
 
 # Except for README.md
 !README.md
+
+# Test coverage reports (generated when you check test percentages)
+coverage/
+.nyc_output/
+
+# Vitest / Jest temporary files and caches
+.vitest/
+.jest/
+
+# If you want to completely block test files themselves from Git (Optional)
+# Warning: Only do this if your team explicitly keeps tests out of the main repo.
+*.test.js
+*.test.jsx
+*.spec.js
+*.spec.jsx
